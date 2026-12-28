@@ -4,15 +4,27 @@
 
   <url>
        <loc>https://www.nazarenoferreyro.com.ar/</loc>
-       <lastmod>2026-10-06</lastmod>
+       <lastmod>2026-12-20</lastmod>
        <changefreq>daily</changefreq>
        <priority>1.0000</priority>
   </url>
   <url>
        <loc>https://www.nazarenoferreyro.com.ar/cv/</loc>
-       <lastmod>2026-10-06</lastmod>
+       <lastmod>2026-12-20</lastmod>
        <changefreq>daily</changefreq>
        <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://www.nazarenoferreyro.com.ar/bd2-ecommerce/documento-tecnico.pdf</loc>
+       <lastmod>2026-12-20</lastmod>
+       <changefreq>daily</changefreq>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://www.nazarenoferreyro.com.ar/bd2-ecommerce/dashboard-grafana.pdf</loc>
+       <lastmod>2026-12-20</lastmod>
+       <changefreq>daily</changefreq>
+       <priority>0.7000</priority>
   </url>
   <url>
        <loc>https://www.nazarenoferreyro.com.ar/paper-hardware-ia.pdf</loc>
@@ -28,13 +40,13 @@
   </url>
   <url>
        <loc>https://www.nazarenoferreyro.com.ar/cv/CV-Nazareno-Ferreyro-ES.pdf</loc>
-       <lastmod>2026-10-06</lastmod>
+       <lastmod>2026-12-20</lastmod>
        <changefreq>daily</changefreq>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://www.nazarenoferreyro.com.ar/cv/CV-Nazareno-Ferreyro-EN.pdf</loc>
-       <lastmod>2026-10-06</lastmod>
+       <lastmod>2026-12-20</lastmod>
        <changefreq>daily</changefreq>
        <priority>0.6400</priority>
   </url>

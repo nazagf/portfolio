@@ -4,7 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nazareno Ferreyro — Ingeniería en Informática</title>
-  <meta name="description" content="Estudiante de Ingeniería en Informática en UCEMA. Infraestructura, sistemas operativos y hardware para inteligencia artificial.">
+  <meta name="description" content="Estudiante de Ingeniería en Informática en UCEMA. Infraestructura, bases de datos, sistemas operativos y hardware para inteligencia artificial.">
+  <link rel="canonical" href="https://www.nazarenoferreyro.com.ar/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.nazarenoferreyro.com.ar/">
+  <meta property="og:site_name" content="Nazareno Ferreyro">
+  <meta property="og:title" content="Nazareno Ferreyro — Ingeniería en Informática">
+  <meta property="og:description" content="Estudiante de Ingeniería en Informática en UCEMA. Infraestructura, bases de datos, sistemas operativos y hardware para inteligencia artificial.">
+  <meta property="og:image" content="https://www.nazarenoferreyro.com.ar/retrato-naza.jpg">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nazareno Ferreyro — Ingeniería en Informática">
+  <meta name="twitter:description" content="Estudiante de Ingeniería en Informática en UCEMA. Infraestructura, bases de datos, sistemas operativos y hardware para inteligencia artificial.">
+  <meta name="twitter:image" content="https://www.nazarenoferreyro.com.ar/retrato-naza.jpg">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.png" type="image/png" sizes="512x512">
   <link rel="apple-touch-icon" href="/favicon.png">
@@ -181,6 +194,7 @@
     .case-desc { color: var(--text-dim); font-size: 15.5px; line-height: 1.72; }
     .case-desc p + p { margin-top: 13px; }
     .case-desc strong { color: var(--text); font-weight: 500; }
+    .case-desc code { font-family: var(--mono); font-size: 0.88em; color: var(--text); background: var(--bg-raised); padding: 1px 5px; border: 1px solid var(--rule); border-radius: 4px; }
     .case-foot { margin-top: 22px; display: flex; flex-direction: column; gap: 14px; }
     .case-stack { font-family: var(--mono); font-size: 11.5px; color: var(--text-faint); line-height: 1.7; }
     .case-links { display: flex; gap: 20px; flex-wrap: wrap; }
@@ -193,16 +207,6 @@
     .case-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
     .case-link .arw { color: var(--text-faint); transition: color 0.18s; }
     .case-link:hover .arw { color: var(--accent); }
-    .case-link.disabled {
-      color: var(--text-faint);
-      border-bottom: 1px dashed var(--rule-strong);
-      cursor: not-allowed;
-      user-select: none;
-    }
-    .case-link.disabled:hover {
-      color: var(--text-faint);
-      border-bottom-color: var(--rule-strong);
-    }
 
     /* figure / screenshot frame */
     .case-figure { border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; background: var(--bg-raised); }
@@ -265,6 +269,18 @@
     .carousel-dots button:hover { background: var(--text-faint); }
     .carousel-dots button[aria-current="true"] { background: var(--accent); transform: scale(1.25); }
 
+    /* ---------- other projects ---------- */
+    .other-work { margin-top: 72px; }
+    .other-row {
+      display: grid; grid-template-columns: 1fr auto; align-items: baseline;
+      gap: 8px 24px; padding: 18px 0; border-top: 1px solid var(--rule);
+    }
+    .other-row:last-child { border-bottom: 1px solid var(--rule); }
+    .other-name { font-family: var(--display); font-size: 16.5px; font-weight: 600; letter-spacing: -0.01em; }
+    .other-desc { font-size: 14px; color: var(--text-dim); margin-top: 4px; max-width: var(--measure); }
+    .other-meta { display: inline-flex; align-items: baseline; gap: 18px; flex-wrap: wrap; justify-content: flex-end; }
+    .other-stack { font-family: var(--mono); font-size: 11.5px; color: var(--text-faint); }
+
     /* ---------- profile ---------- */
     .profile-grid { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 48px; align-items: start; }
     .profile-photo {
@@ -325,6 +341,8 @@
       section { padding: 60px 0; }
       .cases { gap: 64px; }
       .def-row, .contact-row { grid-template-columns: 1fr; gap: 4px; }
+      .other-row { grid-template-columns: 1fr; gap: 10px; }
+      .other-meta { justify-content: flex-start; }
       .masthead nav { display: none; }
       .status { margin-right: 0; }
     }
@@ -361,8 +379,8 @@
           <span class="es">Me interesa la capa que <em>sostiene</em> todo lo demás.</span>
           <span class="en">I'm drawn to the layer everything else <em>rests</em> on.</span>
         </h1>
-        <p class="hero-lead es">Sistemas, infraestructura y el hardware que lleva la IA fuera de la nube: ahí está mi interés. Soy <strong>Analista en Informática</strong> y curso el tercer año de <strong>Ingeniería en Informática</strong>, mientras me formo en cloud e IA.</p>
-        <p class="hero-lead en">Systems, infrastructure, and the hardware that's moving AI out of the cloud — that's what I'm after. I've completed the intermediate <strong>Computer Analyst</strong> degree and I'm now in my third year of <strong>Computer Engineering</strong>, while training in cloud and AI.</p>
+        <p class="hero-lead es">Sistemas, infraestructura y el hardware que lleva la IA fuera de la nube: ahí está mi interés. Soy <strong>Analista en Informática</strong> y curso el cuarto año de <strong>Ingeniería en Informática</strong>, mientras me formo en cloud e IA.</p>
+        <p class="hero-lead en">Systems, infrastructure, and the hardware that's moving AI out of the cloud — that's what I'm after. I've completed the intermediate <strong>Computer Analyst</strong> degree and I'm now in my fourth year of <strong>Computer Engineering</strong>, while training in cloud and AI.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#trabajo"><span class="es">Ver trabajo</span><span class="en">View work</span></a>
           <a class="btn" href="https://github.com/nazagf" target="_blank" rel="noopener">GitHub</a>
@@ -383,7 +401,55 @@
 
           <article class="case">
             <div class="case-body">
-              <div class="case-num"><span class="es">01 / Sistema web — Programación III</span><span class="en">01 / Web system — Programming III</span></div>
+              <div class="case-num"><span class="es">01 / Base de datos — Base de Datos II</span><span class="en">01 / Database engineering — Databases II</span></div>
+              <div class="case-kicker"><span class="es">PostgreSQL · Modelado y rendimiento</span><span class="en">PostgreSQL · Modeling &amp; tuning</span></div>
+              <h3 class="case-title"><span class="es">Motor transaccional e-Commerce y observabilidad</span><span class="en">E-commerce transactional database &amp; observability</span></h3>
+              <div class="case-desc">
+                <p class="es">Diseño e implementación en PostgreSQL 17 de una base transaccional de comercio electrónico en <strong>3FN estricta</strong> (20 tablas, <code>55.004</code> renglones en <code>detalle_pedido</code>, <code>25.002</code> pedidos y <code>24.836</code> pagos). Cuatro procedimientos almacenados en PL/pgSQL gestionan el circuito completo con bloqueos por fila (<code>FOR UPDATE</code>) y rollback atómico ante falta de stock (<code>TP012</code>), junto a cuatro triggers entre tablas y auditoría automática en <code>JSONB</code> con IP (<code>inet_client_addr()</code>).</p>
+                <p class="es">La optimización física combina <strong>7 índices</strong> (<code>CLUSTER</code> sobre heap/MVCC, cubrientes con <code>INCLUDE</code> y un índice único parcial). Medido con <code>EXPLAIN (ANALYZE, BUFFERS)</code>, bajó los buffers leídos entre <strong>−58,8% y −94,2%</strong> (<code>3.416 → 711</code>, <code>Heap Fetches: 0</code>) y el tiempo de ejecución hasta <strong>−91,8%</strong>. Incluye roles de mínimo privilegio (<code>rol_app_tienda</code>, <code>usr_grafana_ro</code>), criterio PCI-DSS (sin PAN/CVV) y un dashboard en Grafana de 8 paneles filtrado por <code>$Provincia</code>.</p>
+                <p class="en">Design and implementation in PostgreSQL 17 of an e-commerce transactional database in <strong>strict 3NF</strong> (20 tables, <code>55,004</code> rows in <code>detalle_pedido</code>, <code>25,002</code> orders, and <code>24,836</code> payments). Four PL/pgSQL stored procedures handle the full order lifecycle with row-level locks (<code>FOR UPDATE</code>) and atomic rollback on stock shortages (<code>TP012</code>), paired with four cross-table triggers and automatic <code>JSONB</code> audit logging with client IP (<code>inet_client_addr()</code>).</p>
+                <p class="en">Physical tuning combines <strong>7 indexes</strong> (heap <code>CLUSTER</code>, covering indexes with <code>INCLUDE</code>, and a partial unique index). Measured with <code>EXPLAIN (ANALYZE, BUFFERS)</code>, shared buffer reads dropped <strong>−58.8% to −94.2%</strong> (<code>3,416 → 711</code>, <code>Heap Fetches: 0</code>) and execution time fell up to <strong>−91.8%</strong>. It enforces least-privilege roles (<code>rol_app_tienda</code>, <code>usr_grafana_ro</code>), PCI-DSS scope (no PAN/CVV), and an 8-panel Grafana dashboard filtered by <code>$Provincia</code>.</p>
+              </div>
+              <div class="case-foot">
+                <div class="case-stack">PostgreSQL 17 · Grafana</div>
+                <div class="case-links">
+                  <a class="case-link" href="https://github.com/nazagf/postgresql-ecommerce-db" target="_blank" rel="noopener"><span class="es">Repositorio</span><span class="en">Repository</span> <span class="arw">↗</span></a>
+                  <a class="case-link" href="./bd2-ecommerce/documento-tecnico.pdf" target="_blank" rel="noopener"><span class="es">Documento técnico (PDF)</span><span class="en">Technical report (PDF)</span> <span class="arw">↗</span></a>
+                  <a class="case-link" href="./bd2-ecommerce/dashboard-grafana.pdf" target="_blank" rel="noopener"><span class="es">Dashboard Grafana (PDF)</span><span class="en">Grafana dashboard (PDF)</span> <span class="arw">↗</span></a>
+                  <a class="case-link" href="./bd2-ecommerce/der-completo.png" target="_blank" rel="noopener"><span class="es">Ver DER completo</span><span class="en">Full ER diagram</span> <span class="arw">↗</span></a>
+                </div>
+              </div>
+            </div>
+            <figure class="case-figure carousel" aria-roledescription="carrusel" aria-label="Capturas del proyecto de Base de Datos II" data-aria-es="Capturas del proyecto de Base de Datos II" data-aria-en="Screenshots of the Databases II project" tabindex="0">
+              <div class="figbar">
+                <span class="d"></span><span class="d"></span><span class="d"></span>
+                <span class="label" data-car-label>grafana — operación, envíos y KPIs</span>
+              </div>
+              <div class="carousel-viewport">
+                <div class="carousel-track" data-car-track>
+                  <div class="slide" role="group" aria-roledescription="diapositiva" data-caption="grafana — operación, envíos y KPIs" data-caption-en="grafana — operations, shipping &amp; KPIs">
+                    <img src="./bd2-ecommerce/01-grafana-operacion.png" alt="Paneles de Grafana con tasa de efectividad, medios de pago, evolución diaria, envíos, stock y ticket promedio" data-alt-en="Grafana panels showing order success rate, payment methods, daily revenue trend, shipping, stock alerts, and average order value" width="1600" height="800" loading="lazy" decoding="async">
+                  </div>
+                  <div class="slide" role="group" aria-roledescription="diapositiva" data-caption="grafana — facturación por categoría y auditoría" data-caption-en="grafana — revenue by category &amp; audit log">
+                    <img src="./bd2-ecommerce/02-grafana-auditoria.png" alt="Facturación por categoría y tabla de auditoría de modificaciones con IP del cliente en Grafana" data-alt-en="Revenue by category bar chart and modification audit log table with client IP in Grafana" width="1600" height="800" loading="lazy" decoding="async">
+                  </div>
+                  <div class="slide" role="group" aria-roledescription="diapositiva" data-caption="modelo — DER completo (20 tablas · 3FN)" data-caption-en="schema — full ER diagram (20 tables · 3NF)">
+                    <img src="./bd2-ecommerce/03-der-modelo.png" alt="Diagrama Entidad-Relación completo de 20 tablas en tercera forma normal" data-alt-en="Complete 20-table Entity-Relationship diagram in third normal form" width="1600" height="800" loading="lazy" decoding="async">
+                  </div>
+                  <div class="slide" role="group" aria-roledescription="diapositiva" data-caption="benchmark — EXPLAIN (ANALYZE, BUFFERS)" data-caption-en="benchmark — EXPLAIN (ANALYZE, BUFFERS)">
+                    <img src="./bd2-ecommerce/04-explain-buffers.png" alt="Comparativa de buffers leídos y tiempos de ejecución antes y después de los índices en PostgreSQL 17" data-alt-en="Before-and-after comparison of shared buffer reads and execution time in PostgreSQL 17" width="1600" height="800" loading="lazy" decoding="async">
+                  </div>
+                </div>
+                <button class="car-nav prev" type="button" data-car-prev aria-label="Captura anterior">‹</button>
+                <button class="car-nav next" type="button" data-car-next aria-label="Captura siguiente">›</button>
+              </div>
+              <div class="carousel-dots" role="tablist" aria-label="Elegir captura" data-car-dots></div>
+            </figure>
+          </article>
+
+          <article class="case">
+            <div class="case-body">
+              <div class="case-num"><span class="es">02 / Sistema web — Programación III</span><span class="en">02 / Web system — Programming III</span></div>
               <div class="case-kicker"><span class="es">Django · Modelado de datos</span><span class="en">Django · Data modeling</span></div>
               <h3 class="case-title"><span class="es">Sistema de gestión de biblioteca</span><span class="en">Library management system</span></h3>
               <div class="case-desc">
@@ -396,8 +462,6 @@
                 <div class="case-stack"><span class="es">Python · Django · MySQL · Modelo E-R</span><span class="en">Python · Django · MySQL · E-R model</span></div>
                 <div class="case-links">
                   <a class="case-link" href="https://github.com/nazagf/Biblioteca" target="_blank" rel="noopener"><span class="es">Repositorio</span><span class="en">Repository</span> <span class="arw">↗</span></a>
-                  <!-- TODO: habilitar enlace una vez desplegada la infraestructura -->
-                  <span class="case-link disabled" title="En construcción / Under construction"><span class="es">Demo en vivo · En construcción</span><span class="en">Live demo · Under construction</span></span>
                 </div>
               </div>
             </div>
@@ -434,51 +498,6 @@
             </figure>
           </article>
 
-          <article class="case">
-            <div class="case-body">
-              <div class="case-num"><span class="es">02 / Aplicación web — Proyecto personal</span><span class="en">02 / Web application — Personal project</span></div>
-              <div class="case-kicker">Django · PostgreSQL · Chart.js</div>
-              <h3 class="case-title">MisGastos — <span class="es">Dashboard financiero</span><span class="en">Financial dashboard</span></h3>
-              <div class="case-desc">
-                <p class="es">Aplicación de finanzas personales con <strong>front y back en Django</strong>: registra gastos, controla presupuestos por mes y grafica tendencias, con persistencia en PostgreSQL a través del <strong>ORM de Django</strong> —con migraciones, panel de administración y una API JSON propia—. El frontend, con diseño de «estado de cuenta», se sirve como template con estáticos.</p>
-                <p class="es">El panel resume el gasto del mes contra el presupuesto y dibuja su evolución con Chart.js; los presupuestos se controlan por categoría con su progreso mensual, y la gestión de datos incluye <strong>importación y exportación en CSV</strong>, backup y restauración en JSON. La identidad visual —papel cálido, acento dorado y tipografía tabular— busca leerse como un estado de cuenta.</p>
-                <p class="en">A personal-finance app with <strong>front end and back end in Django</strong>: it logs expenses, tracks monthly budgets, and charts trends, persisting to PostgreSQL through the <strong>Django ORM</strong> — migrations, admin panel, and a custom JSON API included. The frontend is served as a Django template with static files, and is designed to read like a bank statement.</p>
-                <p class="en">The dashboard sets the month's spending against the budget and plots the trend with Chart.js. Budgets are tracked per category with their monthly progress, and the data tools cover <strong>CSV import and export</strong> plus JSON backup and restore. The visual identity — warm paper, a gold accent, tabular figures — carries that statement idea through.</p>
-              </div>
-              <div class="case-foot">
-                <div class="case-stack">Django · PostgreSQL · ORM · Tailwind · Chart.js</div>
-                <div class="case-links">
-                  <a class="case-link" href="https://github.com/nazagf/MisGastos" target="_blank" rel="noopener"><span class="es">Repositorio</span><span class="en">Repository</span> <span class="arw">↗</span></a>
-                </div>
-              </div>
-            </div>
-            <figure class="case-figure carousel" aria-roledescription="carrusel" aria-label="Capturas de MisGastos" data-aria-es="Capturas de MisGastos" data-aria-en="Screenshots of MisGastos" tabindex="0">
-              <div class="figbar">
-                <span class="d"></span><span class="d"></span><span class="d"></span>
-                <span class="label" data-car-label>MisGastos — dashboard</span>
-              </div>
-              <div class="carousel-viewport">
-                <div class="carousel-track" data-car-track>
-                  <div class="slide" role="group" aria-roledescription="diapositiva" data-caption="MisGastos — dashboard" data-caption-en="MisGastos — dashboard">
-                    <img src="./misgastos/01-dashboard.png" alt="Dashboard con gasto total del mes y métricas por categoría" data-alt-en="Dashboard with the month's total spending and metrics by category" width="1600" height="780" loading="lazy" decoding="async">
-                  </div>
-                  <div class="slide" role="group" aria-roledescription="diapositiva" data-caption="MisGastos — registro de gastos" data-caption-en="MisGastos — expense log">
-                    <img src="./misgastos/02-gastos.png" alt="Registro de gastos en tabla con filtros por categoría y medio de pago" data-alt-en="Expense log in a table with filters by category and payment method" width="1600" height="780" loading="lazy" decoding="async">
-                  </div>
-                  <div class="slide" role="group" aria-roledescription="diapositiva" data-caption="MisGastos — presupuestos por categoría" data-caption-en="MisGastos — budgets by category">
-                    <img src="./misgastos/03-presupuestos.png" alt="Presupuestos mensuales por categoría con su progreso" data-alt-en="Monthly budgets by category with their progress" width="1600" height="780" loading="lazy" decoding="async">
-                  </div>
-                  <div class="slide" role="group" aria-roledescription="diapositiva" data-caption="MisGastos — exportación e importación" data-caption-en="MisGastos — export and import">
-                    <img src="./misgastos/04-exportar.png" alt="Gestión de datos: exportar e importar CSV, backup y restauración JSON" data-alt-en="Data management: CSV export and import, JSON backup and restore" width="1600" height="780" loading="lazy" decoding="async">
-                  </div>
-                </div>
-                <button class="car-nav prev" type="button" data-car-prev aria-label="Captura anterior">‹</button>
-                <button class="car-nav next" type="button" data-car-next aria-label="Captura siguiente">›</button>
-              </div>
-              <div class="carousel-dots" role="tablist" aria-label="Elegir captura" data-car-dots></div>
-            </figure>
-          </article>
-
           <article class="case solo">
             <div class="case-body">
               <div class="case-num"><span class="es">03 / Investigación — Lenguajes Formales y Teoría de la Computación</span><span class="en">03 / Research — Formal Languages &amp; Theory of Computation</span></div>
@@ -499,6 +518,23 @@
           </article>
 
         </div>
+
+        <div class="other-work">
+          <div class="def-key" style="margin-bottom: 8px;"><span class="es">otros proyectos</span><span class="en">other projects</span></div>
+          <div class="other-row">
+            <div>
+              <div class="other-name">MisGastos — <span class="es">Dashboard financiero</span><span class="en">Financial dashboard</span></div>
+              <div class="other-desc">
+                <span class="es">App personal de gastos y presupuestos mensuales con Django ORM, API JSON, Chart.js e importación/exportación CSV.</span>
+                <span class="en">Personal expense and monthly budget tracker with Django ORM, JSON API, Chart.js, and CSV import/export.</span>
+              </div>
+            </div>
+            <div class="other-meta">
+              <span class="other-stack">Django · PostgreSQL · Chart.js</span>
+              <a class="case-link" href="https://github.com/nazagf/MisGastos" target="_blank" rel="noopener">GitHub <span class="arw">↗</span></a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -514,10 +550,10 @@
             <figcaption>Nazareno Ferreyro — Buenos Aires</figcaption>
           </figure>
           <div class="prose">
-            <p class="es">Llevo <strong>21 materias aprobadas</strong> de la carrera. Mi interés está menos en el desarrollo de interfaces y más en las capas inferiores: sistemas operativos, administración, redes y la infraestructura que sostiene todo lo demás.</p>
+            <p class="es">Llevo completado el <strong>60% de la carrera</strong> (25 materias aprobadas). Mi interés está menos en el desarrollo de interfaces y más en las capas inferiores: sistemas operativos, administración, redes y la infraestructura que sostiene todo lo demás.</p>
             <p class="es">De ahí se desprende mi interés por el hardware aplicado a inteligencia artificial: cómo las unidades de aceleración dedicadas redefinen qué resulta viable ejecutar en el propio dispositivo en lugar de delegarlo a la nube. Es el eje del trabajo de investigación que desarrollé para Lenguajes Formales y Teoría de la Computación.</p>
             <p class="es">Actualmente me estoy formando en <strong>servicios cloud</strong> y profundizando en administración de sistemas. Soy además <strong>IEEE Student Member</strong>, miembro de la <strong>IEEE Computer Society</strong> y del <strong>Club de Informática de la UCEMA</strong>.</p>
-            <p class="en">I'm <strong>21 courses</strong> into the degree. I'm less interested in building interfaces than in the layers underneath: operating systems, administration, networks, and the infrastructure everything else rests on.</p>
+            <p class="en">I've completed <strong>60% of the degree</strong> (25 courses passed). I'm less interested in building interfaces than in the layers underneath: operating systems, administration, networks, and the infrastructure everything else rests on.</p>
             <p class="en">That's what pulled me toward hardware for artificial intelligence: how dedicated accelerators change what you can realistically run on the device itself instead of handing it off to the cloud. It's the core of the research paper I wrote for Formal Languages &amp; Theory of Computation.</p>
             <p class="en">Right now I'm training in <strong>cloud services</strong> and going deeper into systems administration. I'm an <strong>IEEE Student Member</strong>, part of the <strong>IEEE Computer Society</strong> and of the <strong>UCEMA Computer Science Club</strong>.</p>
           </div>
@@ -534,7 +570,7 @@
         <div class="defs">
           <div class="def-row">
             <div class="def-key"><span class="es">lenguajes</span><span class="en">programming</span></div>
-            <div class="def-val">Python <span class="sep">/</span> C <span class="sep">/</span> C# <span class="sep">/</span> T-SQL</div>
+            <div class="def-val">Python <span class="sep">/</span> C <span class="sep">/</span> C# <span class="sep">/</span> T-SQL <span class="sep">/</span> PL/pgSQL</div>
           </div>
           <div class="def-row">
             <div class="def-key">frameworks</div>
@@ -546,7 +582,7 @@
           </div>
           <div class="def-row">
             <div class="def-key"><span class="es">datos</span><span class="en">data</span></div>
-            <div class="def-val"><span class="es">Modelado E-R</span><span class="en">E-R modeling</span> <span class="sep">/</span> SQL <span class="sep">/</span> MySQL <span class="sep">/</span> PostgreSQL</div>
+            <div class="def-val"><span class="es">Modelado E-R</span><span class="en">E-R modeling</span> <span class="sep">/</span> SQL <span class="sep">/</span> PostgreSQL <span class="sep">/</span> MySQL <span class="sep">/</span> Grafana</div>
           </div>
           <div class="def-row">
             <div class="def-key"><span class="es">idiomas</span><span class="en">languages</span></div>
@@ -566,8 +602,8 @@
           <div class="def-row">
             <div class="def-key"><span class="es">en curso</span><span class="en">in progress</span></div>
             <div class="def-val">
-              <span class="es">Ingeniería en Informática — UCEMA<br><span style="color: var(--text-dim); font-size: 14px;">Tercer año · 21 materias aprobadas</span></span>
-              <span class="en">Computer Engineering — UCEMA<br><span style="color: var(--text-dim); font-size: 14px;">Third year · 21 courses passed</span></span>
+              <span class="es">Ingeniería en Informática — UCEMA<br><span style="color: var(--text-dim); font-size: 14px;">Cuarto año · 60% completado (25 materias aprobadas)</span></span>
+              <span class="en">Computer Engineering — UCEMA<br><span style="color: var(--text-dim); font-size: 14px;">Fourth year · 60% completed (25 courses passed)</span></span>
             </div>
           </div>
           <div class="def-row">
@@ -774,11 +810,11 @@
       var copy = {
         es: {
           title: 'Nazareno Ferreyro — Ingeniería en Informática',
-          desc: 'Estudiante de Ingeniería en Informática en UCEMA. Infraestructura, sistemas operativos y hardware para inteligencia artificial.'
+          desc: 'Estudiante de Ingeniería en Informática en UCEMA. Infraestructura, bases de datos, sistemas operativos y hardware para inteligencia artificial.'
         },
         en: {
           title: 'Nazareno Ferreyro — Computer Engineering',
-          desc: 'Computer Engineering student at UCEMA. Infrastructure, operating systems and hardware for artificial intelligence.'
+          desc: 'Computer Engineering student at UCEMA. Infrastructure, databases, operating systems, and hardware for artificial intelligence.'
         }
       };
 

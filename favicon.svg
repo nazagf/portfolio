@@ -1,5 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="128" fill="#0d0d0f"/>
-  <rect x="24" y="24" width="464" height="464" rx="104" fill="none" stroke="#c9a227" stroke-width="12" opacity="0.35"/>
-  <text x="256" y="276" text-anchor="middle" fill="#c9a227" font-family="-apple-system, BlinkMacSystemFont, 'Space Grotesk', 'Inter', 'Segoe UI', sans-serif" font-weight="700" font-size="220" letter-spacing="-6">NF</text>
+  <rect width="512" height="512" rx="112" fill="#000000"/>
+  <g fill="#facc15">
+    <path d="M84 124 H132 L218 294 V124 H264 V388 H216 L130 218 V388 H84 Z"/>
+    <path d="M300 124 H434 V168 H346 V236 H418 V278 H346 V388 H300 Z"/>
+  </g>
 </svg>

@@ -15,6 +15,7 @@
 <title>CV — Nazareno Gastón Ferreyro</title>
 <meta name="description" content="CV de Nazareno Gastón Ferreyro — Estudiante de Ingeniería en Informática (UCEMA), orientado a sistemas e infraestructura.">
 <meta name="author" content="Nazareno Gastón Ferreyro">
+<link rel="canonical" href="https://www.nazarenoferreyro.com.ar/cv/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="512x512">
 <link rel="apple-touch-icon" href="/favicon.png">
@@ -264,7 +265,10 @@ footer a:hover { color: var(--accent); border-color: var(--accent); }
             <div class="entry-name"><span class="es">Ingeniería en Informática</span><span class="en">Computer Engineering</span></div>
             <div class="entry-date"><span class="es">mar 2024 – dic 2028</span><span class="en">Mar 2024 – Dec 2028</span></div>
           </div>
-          <div class="entry-org">Universidad del CEMA (UCEMA) — Buenos Aires</div>
+          <div class="entry-org">
+            <span class="es">Universidad del CEMA (UCEMA) — Buenos Aires · Cuarto año (60% completado · 25 materias aprobadas)</span>
+            <span class="en">Universidad del CEMA (UCEMA) — Buenos Aires · Fourth year (60% completed · 25 courses passed)</span>
+          </div>
           <div class="intermediate">
             <span class="mark">▸</span>
             <span>
@@ -273,8 +277,8 @@ footer a:hover { color: var(--accent); border-color: var(--accent); }
             </span>
           </div>
           <div class="entry-detail">
-            <span class="es">Materias destacadas: Programación en C y C#, Arquitectura de Computadoras, Lenguajes Formales, Estadística, Física.</span>
-            <span class="en">Relevant coursework: C and C# programming, Computer Architecture, Formal Languages, Statistics, Physics.</span>
+            <span class="es">Materias destacadas: Sistemas Operativos, Redes, Base de Datos I y II, Arquitectura de Computadoras, Programación en C y C#, Lenguajes Formales.</span>
+            <span class="en">Relevant coursework: Operating Systems, Networking, Databases I &amp; II, Computer Architecture, C and C# programming, Formal Languages.</span>
           </div>
         </div>
         <div class="entry">
@@ -307,13 +311,13 @@ footer a:hover { color: var(--accent); border-color: var(--accent); }
         </div>
         <div class="proj">
           <div class="proj-head">
-            <div class="proj-name">MisGastos — <span class="es">Dashboard financiero</span><span class="en">Financial dashboard</span></div>
-            <a class="proj-repo" href="https://github.com/nazagf/MisGastos">github.com/nazagf/MisGastos ↗</a>
+            <div class="proj-name"><span class="es">Motor transaccional e-Commerce y observabilidad</span><span class="en">E-commerce transactional database &amp; observability</span></div>
+            <a class="proj-repo" href="https://github.com/nazagf/postgresql-ecommerce-db" target="_blank" rel="noopener">github.com/nazagf/postgresql-ecommerce-db ↗</a>
           </div>
-          <div class="proj-stack"><span class="es">Django · PostgreSQL · API JSON</span><span class="en">Django · PostgreSQL · JSON API</span></div>
+          <div class="proj-stack">PostgreSQL 17 · Grafana</div>
           <div class="proj-desc">
-            <span class="es">Finanzas personales sobre Django y PostgreSQL: modelado de datos, ORM y API JSON propia, con importación y exportación en CSV.</span>
-            <span class="en">Personal-finance app built on Django and PostgreSQL: data modeling, ORM, and a custom JSON API, with CSV import/export.</span>
+            <span class="es">Base en 3FN estricta (20 tablas, 55.004 renglones), 4 SPs con <code>FOR UPDATE</code> y rollback atómico (<code>TP012</code>), auditoría JSONB con IP y roles de mínimo privilegio. 7 índices (<code>CLUSTER</code> + <code>INCLUDE</code>) con −58,8% a −94,2% buffers en <code>EXPLAIN ANALYZE</code> y dashboard de 8 paneles en Grafana.</span>
+            <span class="en">Strict 3NF schema (20 tables, 55,004 order lines), 4 stored procedures with <code>FOR UPDATE</code> and atomic rollback (<code>TP012</code>), JSONB audit log with IP, and least-privilege roles. 7 indexes (<code>CLUSTER</code> + <code>INCLUDE</code>) cutting buffers −58.8% to −94.2% in <code>EXPLAIN ANALYZE</code>, plus an 8-panel Grafana dashboard.</span>
           </div>
         </div>
         <div class="proj">
@@ -356,15 +360,15 @@ footer a:hover { color: var(--accent); border-color: var(--accent); }
         <div class="row">
           <div class="row-label">Infra &amp; Deploy</div>
           <div class="row-val">
-            <span class="es"><b>Administración de VPS Linux</b> · SSH (claves, túneles) · Docker y Docker Compose · Azure Static Web Apps · Cloudflare (DNS, CDN, redirects) · TLS/SSL (HTTPS)</span>
-            <span class="en"><b>Linux VPS administration</b> · SSH (keys, tunnels) · Docker &amp; Docker Compose · Azure Static Web Apps · Cloudflare (DNS, CDN, redirects) · TLS/SSL (HTTPS)</span>
+            <span class="es"><b>Administración de VPS Linux</b> · SSH (claves, túneles) · Docker y Docker Compose · Azure Static Web Apps · Cloudflare (DNS, CDN, redirects) · TLS/SSL (HTTPS) · Grafana</span>
+            <span class="en"><b>Linux VPS administration</b> · SSH (keys, tunnels) · Docker &amp; Docker Compose · Azure Static Web Apps · Cloudflare (DNS, CDN, redirects) · TLS/SSL (HTTPS) · Grafana</span>
           </div>
         </div>
         <div class="row">
           <div class="row-label"><span class="es">Bases de datos</span><span class="en">Databases</span></div>
           <div class="row-val">
-            <span class="es"><b>MySQL · PostgreSQL</b> · modelado de datos · ORM · SQL</span>
-            <span class="en"><b>MySQL · PostgreSQL</b> · data modeling · ORM · SQL</span>
+            <span class="es"><b>PostgreSQL · MySQL</b> · modelado 3FN · índices (CLUSTER/INCLUDE) · EXPLAIN ANALYZE · ORM · SQL</span>
+            <span class="en"><b>PostgreSQL · MySQL</b> · 3NF modeling · indexing (CLUSTER/INCLUDE) · EXPLAIN ANALYZE · ORM · SQL</span>
           </div>
         </div>
         <div class="row">
@@ -401,7 +405,7 @@ footer a:hover { color: var(--accent); border-color: var(--accent); }
   </main>
 
   <footer>
-    <span><span class="es">Actualizado — octubre 2026</span><span class="en">Updated — October 2026</span></span>
+    <span><span class="es">Actualizado — diciembre 2026</span><span class="en">Updated — December 2026</span></span>
     <a href="https://www.nazarenoferreyro.com.ar"><span class="es">← Volver al sitio</span><span class="en">← Back to site</span></a>
   </footer>
 </div>
