@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-lang="es">
+<html lang="es" data-lang="es" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,14 +21,19 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.png" type="image/png" sizes="512x512">
   <link rel="apple-touch-icon" href="/favicon.png">
-  <!-- idioma guardado: se aplica antes del primer render para evitar parpadeo -->
+  <!-- idioma y tema guardados: se aplican antes del primer render para evitar parpadeo -->
   <script>
     (function () {
-      var l = null;
-      try { l = localStorage.getItem("lang"); } catch (e) {}
+      var l = null, t = null;
+      try {
+        l = localStorage.getItem("lang");
+        t = localStorage.getItem("theme");
+      } catch (e) {}
       if (l !== "en" && l !== "es") l = (navigator.language || "es").slice(0, 2) === "en" ? "en" : "es";
+      if (t !== "light" && t !== "dark") t = "dark";
       document.documentElement.setAttribute("data-lang", l);
       document.documentElement.setAttribute("lang", l);
+      document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,20 +43,41 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
+      color-scheme: dark;
       --bg: #0d0d0f;
       --bg-raised: #141416;
+      --masthead-bg: rgba(13, 13, 15, 0.9);
       --text: #ededef;
       --text-dim: #9c9ca4;
       --text-faint: #66666f;
       --rule: #232327;
       --rule-strong: #34343a;
       --accent: #c9a227;
+      --on-accent: #0d0d0f;
+      --btn-primary-hover: #ffffff;
+      --fig-shadow: none;
       --sans: "Inter", system-ui, -apple-system, sans-serif;
       --display: "Space Grotesk", "Inter", system-ui, sans-serif;
       --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
       --measure: 62ch;
       --page: 1120px;
       --gutter: 40px;
+    }
+
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f7f6f2;
+      --bg-raised: #eeece5;
+      --masthead-bg: rgba(247, 246, 242, 0.9);
+      --text: #16161a;
+      --text-dim: #52525b;
+      --text-faint: #71717a;
+      --rule: #e2dfd7;
+      --rule-strong: #ccc8be;
+      --accent: #8c6c14;
+      --on-accent: #ffffff;
+      --btn-primary-hover: #000000;
+      --fig-shadow: 0 2px 12px rgba(22, 22, 26, 0.06);
     }
 
     html { scroll-behavior: smooth; }
@@ -68,6 +94,7 @@
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
+      transition: background-color 0.2s, color 0.2s;
     }
     /* thin signature line across the very top */
     body::before {
@@ -75,7 +102,7 @@
       background: var(--accent); z-index: 50;
     }
 
-    ::selection { background: var(--accent); color: #0d0d0f; }
+    ::selection { background: var(--accent); color: var(--on-accent); }
     a { color: inherit; text-decoration: none; }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 
@@ -89,8 +116,9 @@
     header.masthead {
       border-bottom: 1px solid var(--rule);
       position: sticky; top: 0; z-index: 10;
-      background: rgba(13, 13, 15, 0.9);
+      background: var(--masthead-bg);
       backdrop-filter: blur(10px);
+      transition: background-color 0.2s, border-color 0.2s;
     }
     .masthead-inner { display: flex; align-items: center; gap: 24px; height: 64px; }
     .wordmark { font-family: var(--display); font-size: 16px; font-weight: 600; letter-spacing: -0.01em; margin-right: auto; }
@@ -114,7 +142,8 @@
       height: 1.5px; background: var(--accent);
     }
 
-    /* ---------- selector de idioma ---------- */
+    /* ---------- selector de idioma y tema ---------- */
+    .controls { display: inline-flex; align-items: stretch; gap: 8px; flex: none; }
     .langtoggle { display: inline-flex; border: 1px solid var(--rule-strong); border-radius: 4px; overflow: hidden; flex: none; }
     .langtoggle button {
       font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em;
@@ -124,7 +153,18 @@
     .langtoggle button:hover { color: var(--text); }
     /* el botón activo se deriva de data-lang: correcto ya en el primer pintado, sin parpadeo */
     html[data-lang="es"] .langtoggle button[data-l="es"],
-    html[data-lang="en"] .langtoggle button[data-l="en"] { background: var(--accent); color: #0d0d0f; font-weight: 500; }
+    html[data-lang="en"] .langtoggle button[data-l="en"] { background: var(--accent); color: var(--on-accent); font-weight: 500; }
+
+    .themetoggle {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 32px; background: transparent; color: var(--text-dim);
+      border: 1px solid var(--rule-strong); border-radius: 4px; cursor: pointer;
+      transition: color 0.15s, border-color 0.15s, background-color 0.15s;
+    }
+    .themetoggle:hover { color: var(--text); border-color: var(--text-faint); background: var(--bg-raised); }
+    .themetoggle svg { width: 14px; height: 14px; display: block; }
+    html[data-theme="dark"] .themetoggle .icon-moon { display: none; }
+    html[data-theme="light"] .themetoggle .icon-sun { display: none; }
 
     /* ---------- hero ---------- */
     .hero { padding: 100px 0 84px; border-bottom: 1px solid var(--rule); }
@@ -163,7 +203,7 @@
     }
     .btn:hover { border-color: var(--text-faint); background: var(--bg-raised); }
     .btn-primary { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600; }
-    .btn-primary:hover { background: #fff; border-color: #fff; color: var(--bg); }
+    .btn-primary:hover { background: var(--btn-primary-hover); border-color: var(--btn-primary-hover); color: var(--bg); }
 
     /* ---------- sections ---------- */
     section { padding: 84px 0; border-bottom: 1px solid var(--rule); }
@@ -209,7 +249,7 @@
     .case-link:hover .arw { color: var(--accent); }
 
     /* figure / screenshot frame */
-    .case-figure { border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; background: var(--bg-raised); }
+    .case-figure { border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; background: var(--bg-raised); box-shadow: var(--fig-shadow); }
     .case-figure img { display: block; width: 100%; height: auto; }
     .figbar {
       display: flex; align-items: center; gap: 7px;
@@ -246,13 +286,13 @@
       position: absolute; top: 50%; transform: translateY(-50%);
       width: 36px; height: 36px; border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
-      background: rgba(13, 13, 15, 0.72); border: 1px solid var(--rule-strong);
-      color: var(--text); font-size: 20px; line-height: 1; cursor: pointer;
+      background: rgba(13, 13, 15, 0.72); border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ededef; font-size: 20px; line-height: 1; cursor: pointer;
       backdrop-filter: blur(6px); transition: background 0.18s, border-color 0.18s, opacity 0.18s;
       opacity: 0;
     }
     .carousel:hover .car-nav, .carousel:focus-within .car-nav { opacity: 1; }
-    .car-nav:hover { background: rgba(13,13,15,0.92); border-color: var(--text-faint); }
+    .car-nav:hover { background: rgba(13,13,15,0.92); border-color: rgba(255, 255, 255, 0.45); }
     .car-nav.prev { left: 12px; }
     .car-nav.next { right: 12px; }
     @media (hover: none) { .car-nav { opacity: 1; } }
@@ -285,7 +325,7 @@
     .profile-grid { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 48px; align-items: start; }
     .profile-photo {
       border: 1px solid var(--rule); border-radius: 12px; overflow: hidden;
-      background: var(--bg-raised); position: relative;
+      background: var(--bg-raised); position: relative; box-shadow: var(--fig-shadow);
     }
     .profile-photo img { display: block; width: 100%; height: auto; }
     .profile-photo figcaption {
@@ -360,9 +400,15 @@
         <a href="#formacion"><span class="es">Formación</span><span class="en">Education</span></a>
         <a href="#contacto"><span class="es">Contacto</span><span class="en">Contact</span></a>
       </nav>
-      <div class="langtoggle" role="group" aria-label="Idioma / Language">
-        <button type="button" data-l="es" aria-pressed="true">ES</button>
-        <button type="button" data-l="en" aria-pressed="false">EN</button>
+      <div class="controls">
+        <button type="button" class="themetoggle" id="theme-toggle" aria-label="Cambiar a modo claro" title="Cambiar a modo claro">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <div class="langtoggle" role="group" aria-label="Idioma / Language">
+          <button type="button" data-l="es" aria-pressed="true">ES</button>
+          <button type="button" data-l="en" aria-pressed="false">EN</button>
+        </div>
       </div>
     </div>
   </header>
@@ -840,6 +886,36 @@
 
       // el <head> ya fijó data-lang; sincronizamos botones, título y carruseles
       setLang(root.getAttribute('data-lang') === 'en' ? 'en' : 'es');
+    })();
+
+    // selector de tema: alterna oscuro / claro vía data-theme en <html>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+
+      function syncLabel() {
+        var dark = root.getAttribute('data-theme') !== 'light';
+        var en = root.getAttribute('data-lang') === 'en';
+        var label = dark
+          ? (en ? 'Switch to light mode' : 'Cambiar a modo claro')
+          : (en ? 'Switch to dark mode' : 'Cambiar a modo oscuro');
+        btn.setAttribute('aria-label', label);
+        btn.setAttribute('title', label);
+        btn.setAttribute('aria-pressed', dark ? 'false' : 'true');
+      }
+
+      function setTheme(t) {
+        root.setAttribute('data-theme', t);
+        try { localStorage.setItem('theme', t); } catch (e) {}
+        syncLabel();
+      }
+
+      btn.addEventListener('click', function () {
+        setTheme(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+      });
+      document.addEventListener('langchange', syncLabel);
+      syncLabel();
     })();
   </script>
 
